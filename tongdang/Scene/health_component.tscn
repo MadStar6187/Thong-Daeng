@@ -1,0 +1,21 @@
+[gd_scene load_steps=2 format=3 uid="uid://dedogthlr5u2x"]
+
+[sub_resource type="GDScript" id="GDScript_m6ar8"]
+script/source = "class_name Health_Component
+extends Node2D
+
+@export var Max_Health : int
+@export var Parent : Node2D
+var health : int
+
+func _ready():
+	print(Parent)
+	health = Max_Health
+
+func get_hit(dmg : int):
+	health -= dmg
+	print(health)
+"
+
+[node name="HealthComponent" type="Node2D"]
+script = SubResource("GDScript_m6ar8")

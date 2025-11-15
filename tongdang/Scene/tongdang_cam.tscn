@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://bwhuqj33kftsa"]
+
+[ext_resource type="Script" uid="uid://pvoicrh8rjwv" path="res://Script/tongdang_cam.gd" id="1_xgwon"]
+
+[node name="Tongdang cam" type="Camera2D"]
+zoom = Vector2(2, 2)
+script = ExtResource("1_xgwon")

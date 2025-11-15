@@ -1,0 +1,300 @@
+[gd_scene load_steps=31 format=3 uid="uid://d1v4hmut2nejn"]
+
+[ext_resource type="Script" uid="uid://dyf3tgnw55k14" path="res://Scene/tongdang.gd" id="1_ay4e3"]
+[ext_resource type="Texture2D" uid="uid://bon20s0fltywb" path="res://Sprite/Tongdang/Idle.png" id="2_8bc14"]
+[ext_resource type="Texture2D" uid="uid://c3egs0pkvkiul" path="res://Sprite/Tongdang/Jump.png" id="3_0rhc4"]
+[ext_resource type="Texture2D" uid="uid://ds3wv7v24syg" path="res://Sprite/Tongdang/Run.png" id="4_ho4x3"]
+[ext_resource type="Script" uid="uid://c4ngn143xdb4s" path="res://State/player_state_machine.gd" id="5_ho4x3"]
+[ext_resource type="Script" uid="uid://dbgn2g6qf1mua" path="res://Scene/idle.gd" id="6_0qdoh"]
+[ext_resource type="Script" uid="uid://h76myuw2ay18" path="res://Scene/run.gd" id="7_12ym5"]
+[ext_resource type="Script" uid="uid://vdx3msm0l5ei" path="res://Scene/jump.gd" id="8_7v38n"]
+[ext_resource type="Script" uid="uid://cwg2bupg2sgfj" path="res://Scene/fall.gd" id="9_eou1h"]
+[ext_resource type="Script" uid="uid://rn53e3p6h8fo" path="res://Scene/crouch.gd" id="9_wfqbm"]
+[ext_resource type="Script" uid="uid://boty78w5weq6o" path="res://Scene/player_move_component.gd" id="10_7v38n"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jhgvv"]
+radius = 11.0
+height = 60.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hx4gi"]
+size = Vector2(22, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_67j3n"]
+atlas = ExtResource("2_8bc14")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_513uy"]
+atlas = ExtResource("3_0rhc4")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwbsc"]
+atlas = ExtResource("2_8bc14")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0rhc4"]
+atlas = ExtResource("2_8bc14")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ho4x3"]
+atlas = ExtResource("2_8bc14")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0qdoh"]
+atlas = ExtResource("2_8bc14")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0n72n"]
+atlas = ExtResource("4_ho4x3")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12ym5"]
+atlas = ExtResource("4_ho4x3")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7v38n"]
+atlas = ExtResource("4_ho4x3")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wfqbm"]
+atlas = ExtResource("4_ho4x3")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eou1h"]
+atlas = ExtResource("4_ho4x3")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fhnfr"]
+atlas = ExtResource("4_ho4x3")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ay4e3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_67j3n")
+}],
+"loop": true,
+"name": &"Crouch",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_513uy")
+}],
+"loop": true,
+"name": &"Fall",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bwbsc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0rhc4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ho4x3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0qdoh")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_513uy")
+}],
+"loop": true,
+"name": &"Jump",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0n72n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_12ym5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7v38n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wfqbm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eou1h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fhnfr")
+}],
+"loop": true,
+"name": &"Run",
+"speed": 8.0
+}]
+
+[sub_resource type="Animation" id="Animation_ay4e3"]
+resource_name = "Hit"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("anima:use_parent_material")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_8bc14"]
+resource_name = "Iframe"
+length = 0.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("anima:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.294118), Color(1, 1, 1, 0.784314), Color(1, 1, 1, 0.294118), Color(1, 1, 1, 0.784314), Color(1, 1, 1, 0.294118), Color(1, 1, 1, 0.784314), Color(1, 1, 1, 0.294118), Color(1, 1, 1, 0.784314)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("anima:use_parent_material")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_bwbsc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("anima:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("anima:use_parent_material")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0rhc4"]
+_data = {
+&"Hit": SubResource("Animation_ay4e3"),
+&"Iframe": SubResource("Animation_8bc14"),
+&"RESET": SubResource("Animation_bwbsc")
+}
+
+[node name="Tongdang" type="CharacterBody2D"]
+script = ExtResource("1_ay4e3")
+
+[node name="bodycolli" type="CollisionShape2D" parent="."]
+position = Vector2(0, -30)
+shape = SubResource("CapsuleShape2D_jhgvv")
+
+[node name="feetcolli" type="CollisionShape2D" parent="."]
+position = Vector2(0, -5.5)
+shape = SubResource("RectangleShape2D_hx4gi")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -100)
+zoom = Vector2(2, 2)
+
+[node name="anima" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_ay4e3")
+animation = &"Idle"
+offset = Vector2(0, -32)
+
+[node name="anima_fx" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_0rhc4")
+}
+
+[node name="Label" type="Label" parent="."]
+offset_left = -18.0
+offset_top = -92.0
+offset_right = 107.0
+offset_bottom = -23.0
+scale = Vector2(0.3, 0.3)
+theme_override_font_sizes/font_size = 50
+text = "State"
+horizontal_alignment = 1
+
+[node name="PlayerStateMachine" type="Node" parent="." node_paths=PackedStringArray("starting_state")]
+script = ExtResource("5_ho4x3")
+starting_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="PlayerStateMachine" node_paths=PackedStringArray("run_state", "jump_state", "crouch_state", "fall_state", "label")]
+script = ExtResource("6_0qdoh")
+run_state = NodePath("../Run")
+jump_state = NodePath("../Jump")
+crouch_state = NodePath("../Crouch")
+fall_state = NodePath("../Fall")
+animation_name = "Idle"
+label = NodePath("../../Label")
+
+[node name="Run" type="Node" parent="PlayerStateMachine" node_paths=PackedStringArray("idle_state", "jump_state", "fall_state", "crouch_state", "label")]
+script = ExtResource("7_12ym5")
+idle_state = NodePath("../Idle")
+jump_state = NodePath("../Jump")
+fall_state = NodePath("../Fall")
+crouch_state = NodePath("../Crouch")
+animation_name = "Run"
+label = NodePath("../../Label")
+
+[node name="Jump" type="Node" parent="PlayerStateMachine" node_paths=PackedStringArray("idle_state", "run_state", "fall_state", "crouch_state", "label")]
+script = ExtResource("8_7v38n")
+idle_state = NodePath("../Idle")
+run_state = NodePath("../Run")
+fall_state = NodePath("../Fall")
+crouch_state = NodePath("../Crouch")
+animation_name = "Jump"
+label = NodePath("../../Label")
+
+[node name="Fall" type="Node" parent="PlayerStateMachine" node_paths=PackedStringArray("idle_state", "run_state", "jump_state", "crouch_state", "label")]
+script = ExtResource("9_eou1h")
+idle_state = NodePath("../Idle")
+run_state = NodePath("../Run")
+jump_state = NodePath("../Jump")
+crouch_state = NodePath("../Crouch")
+animation_name = "Fall"
+label = NodePath("../../Label")
+
+[node name="Crouch" type="Node" parent="PlayerStateMachine" node_paths=PackedStringArray("idle_state", "run_state", "jump_state", "fall_state", "label")]
+script = ExtResource("9_wfqbm")
+idle_state = NodePath("../Idle")
+run_state = NodePath("../Run")
+jump_state = NodePath("../Jump")
+fall_state = NodePath(".")
+animation_name = "Crouch"
+label = NodePath("../../Label")
+
+[node name="PlayerMoveComponent" type="Node" parent="."]
+script = ExtResource("10_7v38n")

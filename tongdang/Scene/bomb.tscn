@@ -1,0 +1,185 @@
+[gd_scene load_steps=22 format=3 uid="uid://bf5222bf0cbu7"]
+
+[ext_resource type="Script" uid="uid://bhqhrh285g15p" path="res://Script/bomb.gd" id="1_htmmw"]
+[ext_resource type="Texture2D" uid="uid://ceieemaoag6a5" path="res://Sprite/explosionPack256.png" id="2_upx23"]
+[ext_resource type="AudioStream" uid="uid://d1q36sdpmjap7" path="res://SFX/explosion.mp3" id="3_pl1bj"]
+[ext_resource type="PackedScene" uid="uid://85ib0wfbv0xj" path="res://Scene/hitbox_component.tscn" id="4_upx23"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4fn8o"]
+atlas = ExtResource("2_upx23")
+region = Rect2(256, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nfxiy"]
+atlas = ExtResource("2_upx23")
+region = Rect2(320, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6w74q"]
+atlas = ExtResource("2_upx23")
+region = Rect2(384, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwkwj"]
+atlas = ExtResource("2_upx23")
+region = Rect2(448, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fy0rd"]
+atlas = ExtResource("2_upx23")
+region = Rect2(256, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apr5j"]
+atlas = ExtResource("2_upx23")
+region = Rect2(320, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ugjkb"]
+atlas = ExtResource("2_upx23")
+region = Rect2(384, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0wls"]
+atlas = ExtResource("2_upx23")
+region = Rect2(448, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a3tha"]
+atlas = ExtResource("2_upx23")
+region = Rect2(256, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1g03t"]
+atlas = ExtResource("2_upx23")
+region = Rect2(320, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pmxwx"]
+atlas = ExtResource("2_upx23")
+region = Rect2(384, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3x5no"]
+atlas = ExtResource("2_upx23")
+region = Rect2(448, 192, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6vq3x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4fn8o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nfxiy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6w74q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bwkwj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fy0rd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apr5j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ugjkb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r0wls")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a3tha")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1g03t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pmxwx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3x5no")
+}],
+"loop": false,
+"name": &"boom",
+"speed": 12.0
+}]
+
+[sub_resource type="Animation" id="Animation_6w74q"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AudioStreamPlayer:playing")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hitbox_component/CollisionShape2D2:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+
+[sub_resource type="Animation" id="Animation_nfxiy"]
+resource_name = "explode"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AudioStreamPlayer:playing")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hitbox_component/CollisionShape2D2:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bwkwj"]
+_data = {
+&"RESET": SubResource("Animation_6w74q"),
+&"explode": SubResource("Animation_nfxiy")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pl1bj"]
+radius = 23.021729
+
+[node name="Bomb" type="Node2D"]
+script = ExtResource("1_htmmw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-4, -3)
+sprite_frames = SubResource("SpriteFrames_6vq3x")
+animation = &"boom"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_bwkwj")
+}
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_pl1bj")
+volume_db = -15.0
+
+[node name="hitbox_component" parent="." instance=ExtResource("4_upx23")]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="hitbox_component"]
+shape = SubResource("CircleShape2D_pl1bj")
+disabled = true
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

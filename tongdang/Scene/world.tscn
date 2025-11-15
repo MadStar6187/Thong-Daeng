@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://cbi5k8nw6flr4"]
+
+[ext_resource type="PackedScene" uid="uid://d1v4hmut2nejn" path="res://Scene/tongdang.tscn" id="1_emx41"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xtl80"]
+size = Vector2(400, 10)
+
+[sub_resource type="QuadMesh" id="QuadMesh_emx41"]
+
+[node name="world" type="Node2D"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(0, 5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("RectangleShape2D_xtl80")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="StaticBody2D"]
+self_modulate = Color(0.169245, 0.169245, 0.169245, 1)
+scale = Vector2(400, 10)
+mesh = SubResource("QuadMesh_emx41")
+
+[node name="Tongdang" parent="." instance=ExtResource("1_emx41")]

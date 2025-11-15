@@ -1,0 +1,379 @@
+[gd_scene load_steps=38 format=3 uid="uid://d1v4hmut2nejn"]
+
+[ext_resource type="Script" uid="uid://dyf3tgnw55k14" path="res://Script/tongdang.gd" id="1_ay4e3"]
+[ext_resource type="Texture2D" uid="uid://bon20s0fltywb" path="res://Sprite/Tongdang/Idle.png" id="2_8bc14"]
+[ext_resource type="Texture2D" uid="uid://b1lyt0jmha8vk" path="res://Sprite/Tongdang/Jump.png" id="3_7v38n"]
+[ext_resource type="Texture2D" uid="uid://cfxf1g58ylgy6" path="res://Sprite/Tongdang/ThongDaeng Die.png" id="3_fhnfr"]
+[ext_resource type="Texture2D" uid="uid://ds3wv7v24syg" path="res://Sprite/Tongdang/Run.png" id="4_ho4x3"]
+[ext_resource type="Script" uid="uid://c4ngn143xdb4s" path="res://State/player_state_machine.gd" id="5_ho4x3"]
+[ext_resource type="Script" uid="uid://dbgn2g6qf1mua" path="res://State/idle.gd" id="6_0qdoh"]
+[ext_resource type="Script" uid="uid://h76myuw2ay18" path="res://State/run.gd" id="7_12ym5"]
+[ext_resource type="Script" uid="uid://vdx3msm0l5ei" path="res://State/jump.gd" id="8_7v38n"]
+[ext_resource type="Script" uid="uid://cwg2bupg2sgfj" path="res://State/fall.gd" id="9_eou1h"]
+[ext_resource type="Script" uid="uid://rn53e3p6h8fo" path="res://State/crouch.gd" id="9_wfqbm"]
+[ext_resource type="AudioStream" uid="uid://b1tlxi7ix0j1u" path="res://SFX/Scream.mp3" id="13_fhnfr"]
+[ext_resource type="AudioStream" uid="uid://b82nc00iuqy3p" path="res://SFX/033_Denied_03.wav" id="14_67j3n"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jhgvv"]
+radius = 11.0
+height = 60.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hx4gi"]
+size = Vector2(22, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_67j3n"]
+atlas = ExtResource("2_8bc14")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gxwd4"]
+atlas = ExtResource("3_fhnfr")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ycg0"]
+atlas = ExtResource("3_7v38n")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwbsc"]
+atlas = ExtResource("2_8bc14")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0rhc4"]
+atlas = ExtResource("2_8bc14")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ho4x3"]
+atlas = ExtResource("2_8bc14")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0qdoh"]
+atlas = ExtResource("2_8bc14")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s7ibt"]
+atlas = ExtResource("3_7v38n")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vcqkf"]
+atlas = ExtResource("3_7v38n")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uwcdg"]
+atlas = ExtResource("3_7v38n")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3v58f"]
+atlas = ExtResource("3_7v38n")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0n72n"]
+atlas = ExtResource("4_ho4x3")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12ym5"]
+atlas = ExtResource("4_ho4x3")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7v38n"]
+atlas = ExtResource("4_ho4x3")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wfqbm"]
+atlas = ExtResource("4_ho4x3")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eou1h"]
+atlas = ExtResource("4_ho4x3")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fhnfr"]
+atlas = ExtResource("4_ho4x3")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ay4e3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_67j3n")
+}],
+"loop": true,
+"name": &"Crouch",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gxwd4")
+}],
+"loop": true,
+"name": &"Die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ycg0")
+}],
+"loop": true,
+"name": &"Fall",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bwbsc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0rhc4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ho4x3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0qdoh")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s7ibt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vcqkf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uwcdg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3v58f")
+}],
+"loop": false,
+"name": &"Jump",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0n72n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_12ym5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7v38n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wfqbm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eou1h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fhnfr")
+}],
+"loop": true,
+"name": &"Run",
+"speed": 8.0
+}]
+
+[sub_resource type="Animation" id="Animation_eou1h"]
+resource_name = "Die"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Diesound:playing")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1.16667),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("anima:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.13333, 2.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Hitsound:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_bwbsc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("anima:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("anima:use_parent_material")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Diesound:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Hitsound:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0rhc4"]
+_data = {
+&"Die": SubResource("Animation_eou1h"),
+&"RESET": SubResource("Animation_bwbsc")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fhnfr"]
+size = Vector2(22, 60)
+
+[node name="Tongdang" type="CharacterBody2D" groups=["Player"]]
+self_modulate = Color(1, 1, 1, 0.0745098)
+script = ExtResource("1_ay4e3")
+
+[node name="bodycolli" type="CollisionShape2D" parent="."]
+position = Vector2(0, -30)
+shape = SubResource("CapsuleShape2D_jhgvv")
+
+[node name="feetcolli" type="CollisionShape2D" parent="."]
+position = Vector2(0, -5.5)
+shape = SubResource("RectangleShape2D_hx4gi")
+
+[node name="anima" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_ay4e3")
+animation = &"Idle"
+offset = Vector2(0, -32)
+
+[node name="anima_fx" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_0rhc4")
+}
+
+[node name="Label" type="Label" parent="."]
+visible = false
+offset_left = -39.0
+offset_top = -93.0
+offset_right = 224.0
+offset_bottom = -24.0
+scale = Vector2(0.3, 0.3)
+theme_override_font_sizes/font_size = 50
+text = "State"
+horizontal_alignment = 1
+
+[node name="PlayerStateMachine" type="Node" parent="." node_paths=PackedStringArray("starting_state")]
+script = ExtResource("5_ho4x3")
+starting_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="PlayerStateMachine" node_paths=PackedStringArray("run_state", "jump_state", "crouch_state", "fall_state", "label")]
+script = ExtResource("6_0qdoh")
+run_state = NodePath("../Run")
+jump_state = NodePath("../Jump")
+crouch_state = NodePath("../Crouch")
+fall_state = NodePath("../Fall")
+animation_name = "Idle"
+move_speed = 200
+label = NodePath("../../Label")
+
+[node name="Run" type="Node" parent="PlayerStateMachine" node_paths=PackedStringArray("idle_state", "jump_state", "fall_state", "crouch_state", "label")]
+script = ExtResource("7_12ym5")
+idle_state = NodePath("../Idle")
+jump_state = NodePath("../Jump")
+fall_state = NodePath("../Fall")
+crouch_state = NodePath("../Crouch")
+animation_name = "Run"
+move_speed = 200
+label = NodePath("../../Label")
+
+[node name="Jump" type="Node" parent="PlayerStateMachine" node_paths=PackedStringArray("idle_state", "run_state", "fall_state", "crouch_state", "label")]
+script = ExtResource("8_7v38n")
+idle_state = NodePath("../Idle")
+run_state = NodePath("../Run")
+fall_state = NodePath("../Fall")
+crouch_state = NodePath("../Crouch")
+animation_name = "Jump"
+move_speed = 200
+label = NodePath("../../Label")
+
+[node name="Fall" type="Node" parent="PlayerStateMachine" node_paths=PackedStringArray("idle_state", "run_state", "jump_state", "crouch_state", "label")]
+script = ExtResource("9_eou1h")
+idle_state = NodePath("../Idle")
+run_state = NodePath("../Run")
+jump_state = NodePath("../Jump")
+crouch_state = NodePath("../Crouch")
+animation_name = "Fall"
+move_speed = 200
+label = NodePath("../../Label")
+
+[node name="Crouch" type="Node" parent="PlayerStateMachine" node_paths=PackedStringArray("idle_state", "run_state", "jump_state", "fall_state", "label")]
+script = ExtResource("9_wfqbm")
+idle_state = NodePath("../Idle")
+run_state = NodePath("../Run")
+jump_state = NodePath("../Jump")
+fall_state = NodePath(".")
+animation_name = "Crouch"
+move_speed = 200
+label = NodePath("../../Label")
+
+[node name="Diesound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_fhnfr")
+volume_db = -10.0
+
+[node name="Hitsound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("14_67j3n")
+volume_db = 10.0
+
+[node name="hurtbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox"]
+position = Vector2(0, -30)
+shape = SubResource("RectangleShape2D_fhnfr")
+debug_color = Color(0.664665, 0.510369, 0.113801, 0.42)
+
+[connection signal="animation_finished" from="anima_fx" to="." method="_on_anima_fx_animation_finished"]
+[connection signal="area_entered" from="hurtbox" to="." method="_on_hurtbox_area_entered"]
